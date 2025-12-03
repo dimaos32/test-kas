@@ -1,0 +1,62 @@
+@use '../global/mixins' as *;
+
+.catalog {
+  margin-block: 45px 85px;
+
+  &__title-wrapper {
+    text-align: center;
+
+    &:not(:last-child) {
+      margin-block-end: 85px;
+    }
+  }
+
+  &__pre-title {
+    margin: 0;
+
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    &:not(:last-child) {
+      margin-block-end: 8px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+
+    font-weight: 900;
+    font-size: 46px;
+    line-height: 1.3;
+
+    &:not(:last-child) {
+      margin-block-end: 8px;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    gap: 16px 60px;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    &:not(:last-child) {
+      margin-block-end: 60px;
+    }
+
+    @include vp-1023 {
+      flex-direction: column;
+    }
+  }
+
+  &__filter {
+    &--categories {
+      flex-grow: 1;
+    }
+
+    &--search {
+      flex-shrink: 0;
+    }
+  }
+}

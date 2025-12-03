@@ -1,0 +1,55 @@
+@use "../global/variables" as *;
+
+.category-filter {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style-type: none;
+  }
+
+  &__variant {
+    --variant-color: var(--color-gray-700);
+
+    display: block;
+
+    padding: 9px 19px;
+
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--variant-color);
+
+    border: 1PX solid var(--color-transparent);
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    transition: border-color $transition-default;
+
+    &:has(input:checked) {
+      --variant-color: var(--color-accent-action);
+    }
+
+    &:has(input:hover),
+    &:has(input:focus-visible) {
+      border-color: var(--variant-color);
+    }
+  }
+
+  &__label {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__count {
+    margin-block-end: 11px;
+
+    font-weight: 900;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}

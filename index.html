@@ -13,13 +13,119 @@
     <main>
       <section class="catalog">
         <div class="container">
-          <svg width="48" height="48">
-            <use href="#spinner"></use>
-          </svg>
+          <div class="catalog__title-wrapper">
+            <p class="catalog__pre-title">Enjoy your studying!</p>
+            <h1 class="catalog__title">Our online courses</h1>
+          </div>
 
-          <svg width="96" height="96">
-            <use href="#spinner"></use>
-          </svg>
+          <div class="catalog__filters">
+            <div
+              class="catalog__filter catalog__filter--categories category-filter"
+            >
+              <ul class="category-filter__list">
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="all"
+                      checked
+                    />
+                    <span class="category-filter__label">
+                      All <span class="category-filter__count">17</span>
+                    </span>
+                  </label>
+                </li>
+
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="marketing"
+                    />
+                    <span class="category-filter__label">
+                      Marketing <span class="category-filter__count">4</span>
+                    </span>
+                  </label>
+                </li>
+
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="management"
+                    />
+                    <span class="category-filter__label">
+                      Management <span class="category-filter__count">3</span>
+                    </span>
+                  </label>
+                </li>
+
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="hr"
+                    />
+                    <span class="category-filter__label">
+                      HR & Recruting
+                      <span class="category-filter__count">5</span>
+                    </span>
+                  </label>
+                </li>
+
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="design"
+                    />
+                    <span class="category-filter__label">
+                      Design <span class="category-filter__count">2</span>
+                    </span>
+                  </label>
+                </li>
+
+                <li class="category-filter__list-item">
+                  <label class="category-filter__variant">
+                    <input
+                      class="visually-hidden"
+                      type="checkbox"
+                      name="categories"
+                      value="development"
+                    />
+                    <span class="category-filter__label">
+                      Development <span class="category-filter__count">3</span>
+                    </span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <label
+              class="catalog__filter catalog__filter--search search-filter"
+            >
+              <span class="visually-hidden">Search by category</span>
+              <input
+                class="search-filter__input"
+                type="search"
+                placeholder="Search course..."
+              />
+
+              <svg class="search-filter__icon" width="16" height="16">
+                <use href="#search"></use>
+              </svg>
+            </label>
+          </div>
         </div>
       </section>
     </main>

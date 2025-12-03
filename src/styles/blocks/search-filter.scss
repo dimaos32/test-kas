@@ -1,0 +1,49 @@
+@use '../global/variables' as *;
+
+.search-filter {
+  position: relative;
+  display: block;
+
+  inline-size: 315px;
+
+  transition: color $transition-default;
+
+  &:has(&__input:hover),
+  &:has(&__input:focus-visible) {
+    color: var(--color-accent-action);
+  }
+
+  &__input {
+    inline-size: 100%;
+    padding-block: 10px;
+    padding-inline-start: 15px;
+    padding-inline-end: 47px;
+
+    font: inherit;
+
+    border: 1px solid var(--color-gray-400);
+    border-radius: 4px;
+    outline: none;
+
+    transition: border-color $transition-default;
+
+    &::placeholder {
+      color: var(--color-gray-700);
+    }
+
+    &:hover,
+    &:focus {
+      border-color: var(--color-accent-action);
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 16px;
+    transform: translateY(-50%);
+
+    width: 16px;
+    height: 16px;
+  }
+}
