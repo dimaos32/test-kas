@@ -15,8 +15,9 @@ export default {
     }),
     postcssPxToRem({
       rootValue: 16,
-      propList: ['*'],
+      propList: ['*', '!border', '!border-width', '!outline', '!box-shadow'],
       mediaQuery: true,
+      minPixelValue: 2,
       selectorBlackList: ['.visually-hidden'],
     }),
   ],

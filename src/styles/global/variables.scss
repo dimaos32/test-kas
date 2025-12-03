@@ -12,3 +12,25 @@ $vp-320: 320px;
 
 $vp-max: $vp-1320;
 $vp-min: $vp-320;
+
+$course-card-shadow:
+  0 4px 4px -4px rgb(30 33 44 / 3%),
+  0 12px 10px -6px rgb(154 156 165 / 4%),
+  0 30px 24px -10px rgb(154 156 165 / 5%),
+  0 80px 80px -20px rgb(154 156 165 / 8%);
+
+$course-card-cover-gradient: radial-gradient(
+  circle closest-side at 50% 50%,
+  var(--color-yellow-600) 22%,
+  var(--color-yellow-500) 23%,
+  var(--color-yellow-500) 44%,
+  var(--color-yellow-600) 45%,
+  var(--color-yellow-600) 65%,
+  var(--color-yellow-500) 66%,
+  var(--color-yellow-500) 77%,
+  var(--color-yellow-600) 78%,
+  var(--color-yellow-600) 93%,
+  var(--color-yellow-500) 94%,
+  var(--color-yellow-500) 99%,
+  var(--color-yellow-600) 100%
+);

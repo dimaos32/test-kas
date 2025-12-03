@@ -1,4 +1,5 @@
-@use "../global/variables" as *;
+@use '../global/variables' as *;
+@use '../global/mixins' as *;
 
 .category-filter {
   &__list {
@@ -10,6 +11,10 @@
     padding: 0;
 
     list-style-type: none;
+
+    @include vp-575 {
+      gap: 2px 6px;
+    }
   }
 
   &__variant {
@@ -23,7 +28,7 @@
     line-height: 1.6;
     color: var(--variant-color);
 
-    border: 1PX solid var(--color-transparent);
+    border: 1px solid var(--color-transparent);
     border-radius: 4px;
 
     cursor: pointer;
@@ -38,6 +43,14 @@
     &:has(input:focus-visible) {
       border-color: var(--variant-color);
     }
+
+    @include vp-575 {
+      padding: 4px 9px;
+    }
+
+    @include vp-413 {
+      font-size: 14px;
+    }
   }
 
   &__label {
@@ -51,5 +64,10 @@
     font-weight: 900;
     font-size: 10px;
     line-height: 1.5;
+
+    @include vp-413 {
+      margin-block-end: 8px;
+      font-size: 8px;
+    }
   }
 }

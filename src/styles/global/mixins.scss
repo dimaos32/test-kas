@@ -1,4 +1,4 @@
-@use "variables" as *;
+@use 'variables' as *;
 
 @mixin vp-1319 {
   @media (max-width: #{$vp-1320 - 1px}) {
@@ -39,11 +39,19 @@
 @mixin visually-hidden {
   position: absolute;
   overflow: hidden;
-  inline-size: 1PX;
-  block-size: 1PX;
-  margin: -1PX;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
   padding: 0;
   white-space: nowrap;
   border: 0;
   clip-path: inset(100%);
+}
+
+@mixin disabled {
+  &:disabled,
+  &[inert],
+  &.is-disabled {
+    @content;
+  }
 }

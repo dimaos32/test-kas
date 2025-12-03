@@ -28,7 +28,6 @@ export default {
       },
     ],
     'scss/at-rule-no-unknown': true,
-    'scss/dollar-variable-colon-space-after': 'always',
     'scss/dollar-variable-empty-line-before': null,
     'value-keyword-case': 'lower',
   },

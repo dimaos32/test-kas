@@ -1,12 +1,15 @@
 @use '@csstools/normalize.css';
 
-@use "./global/fonts";
-@use "./global/global";
-@use "./global/utils";
+@use './global/fonts';
+@use './global/global';
+@use './global/utils';
+@use './global/keyframes';
 
+@use './blocks/container';
 
-@use "./blocks/container";
+@use './ui/btn';
 
-@use "./blocks/catalog";
-@use "./blocks/category-filter";
-@use "./blocks/search-filter";
+@use './blocks/catalog';
+@use './blocks/category-filter';
+@use './blocks/search-filter';
+@use './blocks/course-card';

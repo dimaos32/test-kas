@@ -1,0 +1,102 @@
+@use '../global/variables' as *;
+
+.course-card {
+  $self: &;
+
+  display: block;
+
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 4px;
+  box-shadow: $course-card-shadow;
+
+  overflow: hidden;
+
+  &__cover {
+    width: 100%;
+
+    background-color: var(--color-yellow-600);
+    background-image: $course-card-cover-gradient;
+  }
+
+  &__cover-img {
+    width: 100%;
+    aspect-ratio: 39 / 24;
+  }
+
+  &__body {
+    padding: 24px;
+  }
+
+  &__category {
+    --cathegory-marketing-color: #03cea4;
+    --cathegory-management-color: #5a87fc;
+    --cathegory-hr-color: #f89828;
+    --cathegory-design-color: #f52f6e;
+    --cathegory-development-color: #7772f1;
+
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 0;
+
+    color: var(--color-white);
+
+    background-color: var(--cathegory-hr-color);
+    border-radius: 4px;
+
+    &:not(:last-child) {
+      margin-block-end: 20px;
+    }
+
+    &--marketing {
+      background-color: var(--cathegory-marketing-color);
+    }
+
+    &--management {
+      background-color: var(--cathegory-management-color);
+    }
+
+    &--cathegory-hr-color {
+      background-color: var(--cathegory-hr-color);
+    }
+
+    &--design {
+      background-color: var(--cathegory-design-color);
+    }
+
+    &--development {
+      background-color: var(--cathegory-development-color);
+    }
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+
+    font-size: 20px;
+
+    &:not(:last-child) {
+      margin-block-end: 20px;
+    }
+
+    #{$self}:hover & {
+      background: linear-gradient(45deg, #ff3f3a 0%, #f75e05 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__footer {
+    font-size: 18px;
+    color: var(--color-gray-700);
+
+    &:not(:last-child) {
+      margin-block-end: 20px;
+    }
+  }
+
+  &__price {
+    font-weight: 700;
+    color: var(--color-accent-action);
+  }
+}

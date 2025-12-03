@@ -1,6 +1,8 @@
 @use '../global/mixins' as *;
 
 .catalog {
+  $self: &;
+
   margin-block: 45px 85px;
 
   &__title-wrapper {
@@ -48,6 +50,10 @@
     @include vp-1023 {
       flex-direction: column;
     }
+
+    @include vp-575 {
+      gap: 8px 16px;
+    }
   }
 
   &__filter {
@@ -57,6 +63,59 @@
 
     &--search {
       flex-shrink: 0;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+
+    list-style-type: none;
+
+    &:not(:last-child) {
+      margin-block-end: 70px;
+    }
+
+    @include vp-575 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+
+      &:not(:last-child) {
+        margin-block-end: 40px;
+      }
+    }
+  }
+
+  &__load-more-btn {
+    margin-inline: auto;
+
+    &:not(:last-child) {
+      margin-block-end: 30px;
+    }
+
+    @include disabled {
+      svg {
+        animation: spin-negative 0.7s linear infinite;
+      }
+    }
+  }
+
+  &__load-more-btn-label {
+    &--loading {
+      display: none;
+    }
+
+    #{$self}__load-more-btn:disabled & {
+      &--default {
+        display: none;
+      }
+
+      &--loading {
+        display: block;
+      }
     }
   }
 }
