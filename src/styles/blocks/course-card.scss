@@ -4,6 +4,7 @@
   $self: &;
 
   display: block;
+  block-size: 100%;
 
   background: var(--color-white);
   border: 1px solid var(--color-gray-300);
@@ -13,15 +14,17 @@
   overflow: hidden;
 
   &__cover {
-    width: 100%;
+    inline-size: 100%;
+    aspect-ratio: 39 / 24;
 
     background-color: var(--color-yellow-600);
     background-image: $course-card-cover-gradient;
   }
 
   &__cover-img {
-    width: 100%;
-    aspect-ratio: 39 / 24;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 
   &__body {
@@ -33,7 +36,7 @@
     --cathegory-management-color: #5a87fc;
     --cathegory-hr-color: #f89828;
     --cathegory-design-color: #f52f6e;
-    --cathegory-development-color: #7772f1;
+    --cathegory-dev-color: #7772f1;
 
     display: inline-block;
     padding: 1px 8px;
@@ -56,7 +59,7 @@
       background-color: var(--cathegory-management-color);
     }
 
-    &--cathegory-hr-color {
+    &--hr {
       background-color: var(--cathegory-hr-color);
     }
 
@@ -64,8 +67,8 @@
       background-color: var(--cathegory-design-color);
     }
 
-    &--development {
-      background-color: var(--cathegory-development-color);
+    &--dev {
+      background-color: var(--cathegory-dev-color);
     }
   }
 
