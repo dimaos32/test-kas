@@ -23,15 +23,23 @@ const filterCourses = (filters) => {
     return courses;
   }
 
-  const { categories } = filters;
+  const { categories, searchPrompt } = filters;
 
-  if (!categories || categories.length === 0 || categories.includes('all')) {
-    return courses;
+  let filteredCourses =
+    !categories || categories.length === 0 || categories.includes('all')
+      ? courses
+      : courses.filter(
+          ({ category }) => category && categories.includes(category)
+        );
+
+  if (searchPrompt && searchPrompt.trim() !== '') {
+    const lowerPrompt = searchPrompt.trim().toLowerCase();
+    filteredCourses = filteredCourses.filter(({ title }) =>
+      title.toLowerCase().includes(lowerPrompt)
+    );
   }
 
-  return courses.filter(
-    ({ category }) => category && categories.includes(category)
-  );
+  return filteredCourses;
 };
 
 const fakeFetchCourses = (filters = false) => {
@@ -52,12 +60,13 @@ const fakeFetchCourses = (filters = false) => {
 
       currentIndex += COURSES_CHUNK_SIZE;
 
-      const hasMore = currentIndex < courses.length;
+      const hasMore = currentIndex < filteredCourses.length;
 
       resolve({
         courses: chunk,
         hasMore,
         categoryCounts,
+        noResults: !filteredCourses.length,
       });
     }, FAKE_FETCH_DELAY);
   });
