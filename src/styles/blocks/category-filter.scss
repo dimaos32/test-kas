@@ -17,6 +17,12 @@
     }
   }
 
+  &__list-item {
+    &.is-hidden {
+      display: none;
+    }
+  }
+
   &__variant {
     --variant-color: var(--color-gray-700);
 
